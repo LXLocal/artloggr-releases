@@ -96,7 +96,7 @@ def publish(tag, directory):
             "developerName": "ArtLoggr",
             "iconURL": ICON,
             "localizedDescription": "Log, rate, and share the art and media you love.",
-            "appPermissions": {"entitlements": [], "privacy": []},
+            "appPermissions": {"entitlements": [], "privacy": {}},
             "versions": versions,
         }],
         "news": [],

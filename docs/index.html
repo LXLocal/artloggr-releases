@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Install ArtLoggr on iPhone, iPad, Mac, Android or Windows.">
+<title>Get ArtLoggr</title>
+<style>
+  :root { color-scheme: dark; --page:#181817; --panel:#262520; --text:#f3efe4; --muted:#c4bfb1; --line:#565247; --accent:#f2d589; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font:1rem/1.55 system-ui,sans-serif; }
+  main { max-width:44rem; margin:auto; padding:clamp(1rem,5vw,3rem); }
+  header { display:flex; align-items:center; gap:.9rem; margin-bottom:1.4rem; }
+  header img { border-radius:.65rem; }
+  h1,h2,h3 { margin:0; line-height:1.15; }
+  h1 { font:600 clamp(2rem,8vw,3rem)/1 Georgia,serif; }
+  h2 { font-size:1.25rem; }
+  h3 { font-size:1.05rem; margin-top:1rem; }
+  p { margin:.6rem 0 0; color:var(--muted); }
+  ol { margin:.65rem 0 1rem; padding-left:1.35rem; color:var(--muted); }
+  strong { color:var(--text); }
+  a { color:var(--accent); text-underline-offset:.2em; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .web { padding:clamp(1rem,4vw,1.6rem); background:var(--panel); border:1px solid var(--line); border-radius:.75rem; }
+  .options { padding:1.15rem 0; border-bottom:1px solid var(--line); }
+  .buttons,.source { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-top:.85rem; }
+  .button { display:inline-block; padding:.5rem .75rem; border:1px solid var(--line); border-radius:.38rem; color:var(--text); text-decoration:none; font:inherit; background:transparent; cursor:pointer; }
+  .primary { background:var(--accent); border-color:var(--accent); color:#231b0f; font-weight:650; }
+  .button:hover { text-decoration:underline; }
+  details,footer { margin-top:1.15rem; }
+  summary { cursor:pointer; font-weight:650; }
+  .source label { flex:1 0 100%; }
+  input { flex:1 1 14rem; min-width:0; padding:.55rem .6rem; border:1px solid var(--line); border-radius:.38rem; background:var(--panel); color:var(--text); font:.82rem ui-monospace,monospace; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="https://raw.githubusercontent.com/LXLocal/artloggr-releases/main/apple/AppIcon.png" width="54" height="54" alt="">
+    <h1>Get ArtLoggr</h1>
+  </header>
+  <section class="web" aria-labelledby="web">
+    <h2 id="web">iPhone and iPad</h2>
+    <ol>
+      <li>Open ArtLoggr in Safari. If you have an invite, open that link first.</li>
+      <li>Tap <strong>Share → Add to Home Screen</strong>.</li>
+      <li>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+    </ol>
+    <a class="button primary" href="https://artloggr.com/">Open ArtLoggr</a>
+  </section>
+  <section class="options" aria-labelledby="mac">
+    <h2 id="mac">Mac</h2>
+    <p>For Apple silicon and Intel Macs on macOS 12.3 or later. Unzip and move ArtLoggr to Applications. If macOS blocks the first launch, follow <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac">Apple’s Open Anyway instructions</a>.</p>
+    <p>On macOS Sonoma or later, you can also open ArtLoggr in Safari and choose <strong>File → Add to Dock</strong>.</p>
+    <div class="buttons"><a class="button" id="mac-download" href="https://github.com/LXLocal/artloggr-releases/releases/latest">Download for Mac</a></div>
+  </section>
+  <section class="options" aria-labelledby="desktop">
+    <h2 id="desktop">Android and Windows</h2>
+    <div class="buttons">
+      <a class="button" href="https://github.com/LXLocal/artloggr-releases/releases/latest/download/ArtLoggr.apk">Download Android APK</a>
+      <a class="button" href="https://github.com/LXLocal/artloggr-releases/releases/latest/download/ArtLoggr.exe">Download Windows EXE</a>
+    </div>
+  </section>
+  <details id="sideload">
+    <summary>Sideload on iPhone or iPad</summary>
+    <p>For iOS or iPadOS 16 and later. Free Apple Account signing lasts seven days. Use <strong>Open Invite</strong> inside ArtLoggr to enter early access.</p>
+    <h3>SideStore or AltStore Classic</h3>
+    <p>Add the source once to see new versions. SideStore can refresh without a computer after setup, using Wi-Fi and its local VPN. AltStore Classic refreshes through AltServer.</p>
+    <div class="buttons">
+      <a class="button" href="sidestore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FLXLocal%2Fartloggr-releases%2Fmain%2Fapps.json">Add to SideStore</a>
+      <a class="button" href="altstore-classic://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FLXLocal%2Fartloggr-releases%2Fmain%2Fapps.json">Add to AltStore Classic</a>
+    </div>
+    <div class="source">
+      <label for="source-url">Or paste this URL into Sources</label>
+      <input id="source-url" value="https://raw.githubusercontent.com/LXLocal/artloggr-releases/main/apps.json" readonly>
+      <button class="button" id="copy" type="button" hidden>Copy source URL</button>
+      <span id="copy-status" role="status"></span>
+    </div>
+    <h3>Sideloadly</h3>
+    <p>Download the IPA and open it in <a href="https://sideloadly.io/">Sideloadly</a> on your computer. Download the new IPA when updating.</p>
+    <div class="buttons"><a class="button" id="ipa-download" href="https://github.com/LXLocal/artloggr-releases/releases/latest">Download iPhone IPA</a></div>
+  </details>
+  <footer><a href="https://github.com/LXLocal/artloggr-releases/releases">Release notes and checksums</a></footer>
+</main>
+<script>
+  const sourceInput = document.getElementById("source-url");
+  const copyButton = document.getElementById("copy");
+  const copyStatus = document.getElementById("copy-status");
+  if (location.hash === "#sideload") document.getElementById("sideload").open = true;
+  if (navigator.clipboard) {
+    copyButton.hidden = false;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(sourceInput.value);
+        copyStatus.textContent = "Copied";
+      } catch {
+        sourceInput.select();
+        copyStatus.textContent = "Source selected. Copy it to add it in Sources.";
+      }
+    });
+  }
+  fetch(sourceInput.value)
+    .then(response => response.ok ? response.json() : null)
+    .then(source => {
+      const url = source?.apps?.[0]?.versions?.[0]?.downloadURL;
+      if (typeof url !== "string" || !/^https:\/\/github\.com\/LXLocal\/artloggr-releases\/releases\/download\/v[0-9]+\.[0-9]+\.[0-9]+\/ArtLoggr\.ipa$/.test(url)) return;
+      document.getElementById("ipa-download").href = url;
+      document.getElementById("mac-download").href = url.replace(/\.ipa$/, "-macOS.zip");
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
