@@ -50,7 +50,7 @@ final class Browser: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDel
     }
 
     private func openExternal(_ url: URL) {
-        guard ["https", "http", "mailto"].contains(url.scheme ?? "") else { return }
+        guard ["https", "http", "mailto", "sms"].contains(url.scheme ?? "") else { return }
         #if os(iOS)
         UIApplication.shared.open(url)
         #else
