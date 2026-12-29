@@ -1,6 +1,7 @@
 """Build the ArtLoggr Apple web wrappers using Xcode's SDKs."""
 
 import json
+import platform as host_platform
 import plistlib
 import re
 import subprocess
@@ -76,7 +77,8 @@ def ios_app(out, version, simulator):
     }
     (app / "Info.plist").write_bytes(plistlib.dumps(info))
     variant = "-simulator" if simulator else ""
-    compile_app(sdk, f"arm64-apple-ios{IOS_MIN}{variant}", app / NAME, debug=simulator)
+    arch = host_platform.machine() if simulator else "arm64"
+    compile_app(sdk, f"{arch}-apple-ios{IOS_MIN}{variant}", app / NAME, debug=simulator)
     if simulator:
         run("codesign", "--force", "--sign", "-", app)
     else:
