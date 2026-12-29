@@ -18,6 +18,7 @@ on:
           - macos-26
           - macos-15
           - macos-26-intel
+          - macos-15-intel
         default: macos-26
   release:
     types: [published]
@@ -48,7 +49,7 @@ jobs:
           runtime, devices = next((r, d) for r, d in reversed(list(data.items())) if any(x["name"].startswith("iPhone") for x in d))
           print(next(x["deviceTypeIdentifier"] for x in devices if x["name"].startswith("iPhone")), runtime)')
           sim=$(xcrun simctl create ArtLoggrSmoke "$device" "$runtime")
-          trap 'xcrun simctl delete "$sim"' EXIT
+          trap 'xcrun simctl delete "$sim" || true' EXIT
           xcrun simctl boot "$sim"
           xcrun simctl bootstatus "$sim" -b
           xcrun simctl install "$sim" "$RUNNER_TEMP/artloggr/work/simulator/ArtLoggr.app"
