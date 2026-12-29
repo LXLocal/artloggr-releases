@@ -27,6 +27,7 @@
   .button { display:inline-block; padding:.5rem .75rem; border:1px solid var(--line); border-radius:.38rem; color:var(--text); text-decoration:none; font:inherit; background:transparent; cursor:pointer; }
   .primary { background:var(--accent); border-color:var(--accent); color:#231b0f; font-weight:650; }
   .button:hover { text-decoration:underline; }
+  [hidden] { display:none !important; }
   details,footer { margin-top:1.15rem; }
   summary { cursor:pointer; font-weight:650; }
   .source label { flex:1 0 100%; }
@@ -52,7 +53,8 @@
     <h2 id="mac">Mac</h2>
     <p>For Apple silicon and Intel Macs on macOS 12.3 or later. Unzip and move ArtLoggr to Applications. If macOS blocks the first launch, follow <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac">Apple’s Open Anyway instructions</a>.</p>
     <p>On macOS Sonoma or later, you can also open ArtLoggr in Safari and choose <strong>File → Add to Dock</strong>.</p>
-    <div class="buttons"><a class="button" id="mac-download" href="https://github.com/LXLocal/artloggr-releases/releases/latest">Download for Mac</a></div>
+    <p id="apple-pending" role="status">The Mac and iPhone downloads are being prepared.</p>
+    <div class="buttons" id="mac-actions" hidden><a class="button" id="mac-download" href="https://github.com/LXLocal/artloggr-releases/releases/latest">Download for Mac</a></div>
   </section>
   <section class="options" aria-labelledby="desktop">
     <h2 id="desktop">Android and Windows</h2>
@@ -61,7 +63,7 @@
       <a class="button" href="https://github.com/LXLocal/artloggr-releases/releases/latest/download/ArtLoggr.exe">Download Windows EXE</a>
     </div>
   </section>
-  <details id="sideload">
+  <details id="sideload" hidden>
     <summary>Sideload on iPhone or iPad</summary>
     <p>For iOS or iPadOS 16 and later. Free Apple Account signing lasts seven days. Use <strong>Open Invite</strong> inside ArtLoggr to enter early access.</p>
     <h3>SideStore or AltStore Classic</h3>
@@ -104,6 +106,9 @@
     .then(source => {
       const url = source?.apps?.[0]?.versions?.[0]?.downloadURL;
       if (typeof url !== "string" || !/^https:\/\/github\.com\/LXLocal\/artloggr-releases\/releases\/download\/v[0-9]+\.[0-9]+\.[0-9]+\/ArtLoggr\.ipa$/.test(url)) return;
+      document.getElementById("apple-pending").hidden = true;
+      document.getElementById("mac-actions").hidden = false;
+      document.getElementById("sideload").hidden = false;
       document.getElementById("ipa-download").href = url;
       document.getElementById("mac-download").href = url.replace(/\.ipa$/, "-macOS.zip");
     })
