@@ -1,0 +1,32 @@
+{
+  "name": "ArtLoggr",
+  "identifier": "com.artloggr.source",
+  "subtitle": "Official ArtLoggr downloads",
+  "iconURL": "https://raw.githubusercontent.com/LXLocal/artloggr-releases/main/apple/AppIcon.png",
+  "website": "https://artloggr.com/",
+  "apps": [
+    {
+      "name": "ArtLoggr",
+      "bundleIdentifier": "com.artloggr.app",
+      "developerName": "ArtLoggr",
+      "iconURL": "https://raw.githubusercontent.com/LXLocal/artloggr-releases/main/apple/AppIcon.png",
+      "localizedDescription": "Log, rate, and share the art and media you love.",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.16",
+          "buildVersion": "1.0.16",
+          "date": "2026-12-29T18:32:11Z",
+          "downloadURL": "https://github.com/LXLocal/artloggr-releases/releases/download/v1.0.16/ArtLoggr.ipa",
+          "size": 461467,
+          "sha256": "8961d01562617b02faa8c753873fb2c70adc7806e2319c5259af4d29794b46da",
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
