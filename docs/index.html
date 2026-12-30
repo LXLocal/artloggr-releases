@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Install ArtLoggr on iPhone, iPad, Mac, Android or Windows.">
 <title>Get ArtLoggr</title>
+<script>
+  // Wear the look picked in ArtLoggr, before the page is drawn.
+  const looks = "original 01-modular-signal 02-archive-imprint 03-culture-club 04-continuous-line 05-ticket-and-spine 06-crate-digger 07-analog-sanctuary 08-gallery-wave".split(" ");
+  let look = new URLSearchParams(location.search).get("theme"), size = 100;
+  try { look = look || localStorage.getItem("artwatchr.appearance"); const display = JSON.parse(localStorage.getItem("artloggr.display")) || {}; size = (display.zoom || 100) * (display.text || 100) / 100; } catch {}
+  document.documentElement.dataset.theme = looks.includes(look) ? look : "03-culture-club";
+  if (size >= 60 && size <= 400) document.documentElement.style.fontSize = size + "%";
+</script>
 <style>
-  :root { color-scheme: dark; --page:#181817; --panel:#262520; --text:#f3efe4; --muted:#c4bfb1; --line:#565247; --accent:#f2d589; }
+  :root[data-theme="01-modular-signal"] { color-scheme: dark; --page:#151910; --panel:#1d2316; --text:#f0f4df; --muted:#b5bc9f; --line:#465237; --accent:#d8ff17; --button:#d8ff17; --button-text:var(--page); }
+  :root[data-theme="02-archive-imprint"] { color-scheme: light; --page:#F4F0E8; --panel:#FBF9F4; --text:#1A1816; --muted:#625A50; --line:#C8C0B2; --accent:#A13F30; --button:#A13F30; --button-text:var(--page); }
+  :root[data-theme="03-culture-club"] { color-scheme: dark; --page:#101a2b; --panel:#1a283d; --text:#f6e9ce; --muted:#c5c9cf; --line:#455c7a; --accent:#ffbb60; --button:#ffb24c; --button-text:var(--page); }
+  :root[data-theme="04-continuous-line"] { color-scheme: dark; --page:#131518; --panel:#1A1D22; --text:#F5F5F5; --muted:#A9B0BB; --line:#383E48; --accent:#7BA4F3; --button:#5B8DEF; --button-text:#0D1117; }
+  :root[data-theme="05-ticket-and-spine"] { color-scheme: dark; --page:#161614; --panel:#21211E; --text:#EFE9DC; --muted:#BDB6A8; --line:#4A463C; --accent:#E5A035; --button:#E5A035; --button-text:var(--page); }
+  :root[data-theme="06-crate-digger"] { color-scheme: light; --page:#f2e8d4; --panel:#fff4df; --text:#292018; --muted:#655547; --line:#b6a181; --accent:#8d3527; --button:#8d3527; --button-text:var(--page); }
+  :root[data-theme="07-analog-sanctuary"] { color-scheme: dark; --page:#15332d; --panel:#1c3b33; --text:#f5e8cc; --muted:#cbceba; --line:#537265; --accent:#f2b96d; --button:#ecaf64; --button-text:var(--page); }
+  :root[data-theme="08-gallery-wave"] { color-scheme: dark; --page:#15121c; --panel:#201a2a; --text:#f3eaf3; --muted:#c4b4ce; --line:#4c3d5e; --accent:#ef9cbd; --button:#e2a2f2; --button-text:var(--page); }
+  :root[data-theme="original"] { color-scheme: dark; --page:#161613; --panel:#22211d; --text:#f5eee1; --muted:#c3b9a8; --line:#484239; --accent:#fac889; --button:#fac889; --button-text:#18130e; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--page); color:var(--text); font:1rem/1.55 system-ui,sans-serif; }
   main { max-width:44rem; margin:auto; padding:clamp(1rem,5vw,3rem); }
@@ -25,7 +41,7 @@
   .options { padding:1.15rem 0; border-bottom:1px solid var(--line); }
   .buttons,.source { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-top:.85rem; }
   .button { display:inline-block; padding:.5rem .75rem; border:1px solid var(--line); border-radius:.38rem; color:var(--text); text-decoration:none; font:inherit; background:transparent; cursor:pointer; }
-  .primary { background:var(--accent); border-color:var(--accent); color:#231b0f; font-weight:650; }
+  .primary { background:var(--button); border-color:var(--button); color:var(--button-text); font-weight:650; }
   .button:hover { text-decoration:underline; }
   [hidden] { display:none !important; }
   details,footer { margin-top:1.15rem; }
