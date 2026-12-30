@@ -1,7 +1,10 @@
 name: Build ArtLoggr for Apple
-run-name: Apple build for ${{ inputs.tag || github.event.release.tag_name }}
+run-name: Apple build for ${{ inputs.tag || github.event.release.tag_name || 'the latest release' }}
 
 on:
+  # Free Mac runners are scarce, so keep trying until the latest release has its Apple files.
+  schedule:
+    - cron: '17 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
       tag:
@@ -27,12 +30,39 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  plan:
     if: github.event_name != 'release' || !github.event.release.prerelease
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.pick.outputs.tag }}
+      runner: ${{ steps.pick.outputs.runner }}
+      needed: ${{ steps.pick.outputs.needed }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          RUNNER_CHOICE: ${{ inputs.runner }}
+        run: |
+          set -euo pipefail
+          needed=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            TAG=$(gh release view --json tagName -q .tagName)
+            assets=$(gh release view "$TAG" --json assets -q '.assets[].name')
+            if grep -qx ArtLoggr.ipa <<< "$assets" && gh api "repos/$GH_REPO/contents/apps.json" --silent 2>/dev/null; then needed=false; fi
+            # Alternate between Apple silicon and Intel, which have separate queues.
+            if [ $((GITHUB_RUN_NUMBER % 2)) = 0 ]; then RUNNER_CHOICE=macos-26; else RUNNER_CHOICE=macos-15-intel; fi
+          fi
+          { echo "tag=$TAG"; echo "runner=${RUNNER_CHOICE:-macos-26}"; echo "needed=$needed"; } | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.needed == 'true'
+    runs-on: ${{ needs.plan.outputs.runner }}
     timeout-minutes: 18
     env:
-      RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      RELEASE_TAG: ${{ needs.plan.outputs.tag }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -71,8 +101,8 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'release' || inputs.publish
-    needs: build
+    if: github.event_name != 'workflow_dispatch' || inputs.publish
+    needs: [plan, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -80,7 +110,7 @@ jobs:
       group: artloggr-apple-publish
     env:
       GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      RELEASE_TAG: ${{ needs.plan.outputs.tag }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
