@@ -22,7 +22,7 @@ on:
           - macos-15
           - macos-26-intel
           - macos-15-intel
-        default: macos-26
+        default: macos-26-intel
   release:
     types: [published]
 
@@ -51,10 +51,10 @@ jobs:
             TAG=$(gh release view --json tagName -q .tagName)
             assets=$(gh release view "$TAG" --json assets -q '.assets[].name')
             if grep -qx ArtLoggr.ipa <<< "$assets" && gh api "repos/$GH_REPO/contents/apps.json" --silent 2>/dev/null; then needed=false; fi
-            # Alternate between Apple silicon and Intel, which have separate queues.
-            if [ $((GITHUB_RUN_NUMBER % 2)) = 0 ]; then RUNNER_CHOICE=macos-26; else RUNNER_CHOICE=macos-15-intel; fi
+            # Mostly the Intel Mac that gets picked up, sometimes Apple silicon in case that queue is the free one.
+            if [ $((GITHUB_RUN_NUMBER % 3)) = 0 ]; then RUNNER_CHOICE=macos-26; fi
           fi
-          { echo "tag=$TAG"; echo "runner=${RUNNER_CHOICE:-macos-26}"; echo "needed=$needed"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "tag=$TAG"; echo "runner=${RUNNER_CHOICE:-macos-26-intel}"; echo "needed=$needed"; } | tee -a "$GITHUB_OUTPUT"
 
   build:
     needs: plan
