@@ -1,6 +1,6 @@
 # ArtLoggr downloads
 
-[Install ArtLoggr](https://lxlocal.github.io/artloggr-releases/) · [Release notes](https://github.com/LXLocal/artloggr-releases/releases)
+[Install ArtLoggr](https://artloggr.com/download) · [Release notes](https://github.com/LXLocal/artloggr-releases/releases)
 
 - **iPhone and iPad:** Open [ArtLoggr](https://artloggr.com/) or your invite in Safari, choose **Share → Add to Home Screen**, then turn on **Open as Web App** if shown. No weekly refresh is required.
 - **Mac:** Download the universal build from the [install page](https://lxlocal.github.io/artloggr-releases/#mac). If macOS blocks the first launch, follow [Apple’s Open Anyway instructions](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
