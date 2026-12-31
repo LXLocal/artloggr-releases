@@ -2,9 +2,6 @@ name: Build ArtLoggr for Apple
 run-name: Apple build for ${{ inputs.tag || github.event.release.tag_name || 'the latest release' }}
 
 on:
-  # Free Mac runners are scarce, so keep trying until the latest release has its Apple files.
-  schedule:
-    - cron: '17 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
       tag:
@@ -47,13 +44,6 @@ jobs:
         run: |
           set -euo pipefail
           needed=true
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            TAG=$(gh release view --json tagName -q .tagName)
-            assets=$(gh release view "$TAG" --json assets -q '.assets[].name')
-            if grep -qx ArtLoggr.ipa <<< "$assets" && gh api "repos/$GH_REPO/contents/apps.json" --silent 2>/dev/null; then needed=false; fi
-            # Mostly the Intel Mac that gets picked up, sometimes Apple silicon in case that queue is the free one.
-            if [ $((GITHUB_RUN_NUMBER % 3)) = 0 ]; then RUNNER_CHOICE=macos-26; fi
-          fi
           { echo "tag=$TAG"; echo "runner=${RUNNER_CHOICE:-macos-26-intel}"; echo "needed=$needed"; } | tee -a "$GITHUB_OUTPUT"
 
   build:
