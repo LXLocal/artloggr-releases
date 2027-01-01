@@ -17,6 +17,15 @@
       },
       "versions": [
         {
+          "version": "1.0.20",
+          "buildVersion": "1.0.20",
+          "date": "2027-01-01T10:47:45Z",
+          "downloadURL": "https://github.com/LXLocal/artloggr-releases/releases/download/v1.0.20/ArtLoggr.ipa",
+          "size": 461466,
+          "sha256": "84b4acb7f4dcf995a4b8b13ea7fdb49002bb2d18ed12346afd302b51408434ac",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "1.0.19",
           "buildVersion": "1.0.19",
           "date": "2026-12-31T00:07:04Z",
